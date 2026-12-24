@@ -42,9 +42,10 @@ function longestPalindromeLength(line: string): number {
 }
 
 // The grader mounts one test case at /input/<id>.in (the only file there)
-// and takes the answers from /output/<id>.out.
-const inputDir = '/input';
-const outputDir = '/output';
+// and takes the answers from /output/<id>.out. Local grading hands the same
+// directories over as MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR instead.
+const inputDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outputDir, { recursive: true });
 
 for (const name of readdirSync(inputDir)) {
